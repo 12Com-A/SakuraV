@@ -1,6 +1,6 @@
 #include "ClientNeed.h"
 
-std::string GetConsoleContent() {
+/*std::string GetConsoleContent() {
 	HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
 	if (handle == INVALID_HANDLE_VALUE) return "INVALID_HANDLE_VALUE";
 	CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -19,4 +19,18 @@ std::string GetConsoleContent() {
 		return std::string(buffer.data(), charsRead);
 	}
 	return "";
+}*/
+
+std::string CommandRun(const std::string& command) {
+	FILE* pipe = _popen(command.c_str(), "r");
+	if (pipe == nullptr) {
+		return "popen failed!";
+	}
+	std::vector<char> buffer(1024, 0);
+	std::string output;
+	while (fgets(buffer.data(), sizeof(buffer), pipe)) {
+		output += buffer.data();
+	}
+	_pclose(pipe);
+	return output;
 }

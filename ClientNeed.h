@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <iostream>
 #include <vector>
+#include <cstdio>
 #pragma comment(lib,"ws2_32.lib")
 
 bool SendAll(SOCKET s, const char* buf, int len);
@@ -14,4 +15,6 @@ int RecvAll(SOCKET s, char* buf, int len);
 
 int RecvFrame(SOCKET s, std::string& out);
 
-std::string GetConsoleContent();
+std::string CommandRun(const std::string& command);
+
+/*std::string GetConsoleContent();*/

