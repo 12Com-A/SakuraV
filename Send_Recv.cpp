@@ -3,12 +3,13 @@
 bool SendAll(SOCKET s, const char* buf, int len) {
 	int sent = 0;
 	while (sent < len) {
-		int n = send(s, buf - sent, len - sent, 0);
+		int n = send(s, buf + sent, len - sent, 0);
 		if (n == SOCKET_ERROR) return false;
 		sent += n;
 	}
 	return true;
 }
+
 bool SendFrame(SOCKET s, const std::string& payload) {
     uint32_t len = (uint32_t)payload.size();
     uint32_t netLen = htonl(len);

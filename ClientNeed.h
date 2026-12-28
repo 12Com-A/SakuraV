@@ -4,8 +4,11 @@
 #include <windows.h>
 #include <iostream>
 #include <vector>
-#include <cstdio>
+#include <vfw.h>
+#include <fstream>
+#pragma comment(lib, "vfw32.lib")
 #pragma comment(lib,"ws2_32.lib")
+constexpr int CHUNK = 64 * 1024;
 
 bool SendAll(SOCKET s, const char* buf, int len);
 
@@ -18,3 +21,5 @@ int RecvFrame(SOCKET s, std::string& out);
 std::string CommandRun(const std::string& command);
 
 /*std::string GetConsoleContent();*/
+
+int TakePhoto();

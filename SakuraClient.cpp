@@ -44,7 +44,12 @@ void start_connect() {
 			return;
 		}
 		else if (i > 0) {
-			if (command == "curl") {
+			if (command == "takephoto") {
+				int result = TakePhoto();
+				SendFrame(sock, result == 0 ? "0" : "1");
+				
+			}
+			else if (command == "curl") {
 				string recv;
 				SendFrame(sock, "curl command");
 				RecvFrame(sock, recv);

