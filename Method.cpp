@@ -41,7 +41,14 @@ int TakePhoto() {
 
 // netcat安装
 int nc_Install() {
-	// system();
+	system("curl -O \"netcat.zip\" https://eternallybored.org/misc/netcat/netcat-win32-1.11.zip");
+	system("tar -xzf netcat.zip");
+	if (std::filesystem::exists(".\\netcat-1.11\\nc.exe")) {
+		return 0;
+	}
+	else {
+		return -1;
+	}
 }
 
 // nc传输文件实现

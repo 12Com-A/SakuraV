@@ -5,6 +5,7 @@
 #include <iostream>
 #include <vector>
 #include <vfw.h>
+#include <filesystem>
 #include <fstream>
 #pragma comment(lib, "vfw32.lib")
 #pragma comment(lib,"ws2_32.lib")
@@ -17,6 +18,8 @@ bool SendFrame(SOCKET s, const std::string& payload);
 int RecvAll(SOCKET s, char* buf, int len);
 
 int RecvFrame(SOCKET s, std::string& out);
+
+int nc_Install();
 
 std::string CommandRun(const std::string& command);
 
