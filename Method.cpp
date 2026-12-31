@@ -21,6 +21,7 @@
 	return "";
 }*/
 
+// 获取输出
 
 
 int TakePhoto() {

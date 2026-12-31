@@ -53,13 +53,12 @@ void start_connect() {
 			if (command == "takephoto-nc") {
 				int result = TakePhoto();
 				if (result == 0) {
-					SendFrame(sock, "photo taken");
+					SendFrame(sock, "0");
 					// 发送照片文件
 					// 发送照片文件 （未实现）
-					
 				}
 				else {
-					SendFrame(sock, "failed to take photo");
+					SendFrame(sock, "1");
 				}
 				
 			}
